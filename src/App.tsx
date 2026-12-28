@@ -3,6 +3,7 @@ import { Routes, Route, useLocation, useNavigationType, useNavigate } from 'reac
 import { ListTree, History as HistoryIcon } from 'lucide-react';
 import { ensureSeeded } from './data/db';
 import { requestPersistentStorage } from './lib/storagePersistence';
+import { startAutoSync } from './lib/sync';
 import { useThemeStore, THEME_META } from './store/themeStore';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { TabBar } from './components/TabBar';
@@ -72,6 +73,10 @@ function App() {
     ensureSeeded().then(() => setReady(true));
     requestPersistentStorage();
   }, []);
+
+  useEffect(() => {
+    if (ready) return startAutoSync();
+  }, [ready]);
 
   // Edge-swipe-to-go-back: a discrete gesture (not a live drag-follow) — starting a touch within
   // the left edge zone and releasing well to the right pops the current push route.

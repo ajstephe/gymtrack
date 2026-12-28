@@ -12,6 +12,7 @@ Built as a React + TypeScript PWA so it can be deployed to the web (Vercel) toda
 - **Dashboard** — streak, weekly volume trend, recent PRs
 - **Per-exercise progress** — personal record, estimated 1RM, top-set weight trend chart, full set history
 - **Works offline** — all data lives on-device (IndexedDB via Dexie); installable to your phone's home screen as a PWA
+- **Dashboard sync (optional, off by default)** — copies workouts, notes and body weight from one paired device to a private Supabase database (`supabase/migrations`); photos and age never leave the device
 
 ## Stack
 

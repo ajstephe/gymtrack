@@ -5,6 +5,7 @@ import { X, Plus, Scale, StickyNote, Search, ArrowUpDown } from 'lucide-react';
 import { db, newId } from '../data/db';
 import { useSessionStore } from '../store/sessionStore';
 import { formatWeight, formatDuration, trimNum } from '../lib/format';
+import { syncNow } from '../lib/sync';
 import {
   workingSets,
   suggestNextTarget,
@@ -289,6 +290,7 @@ export function ActiveWorkout() {
     if (!sessionId) return;
     await db.sessions.update(sessionId, { endedAt: new Date().toISOString() });
     setActiveSessionId(null);
+    void syncNow();
     navigate(`/history/${sessionId}`);
   }
 

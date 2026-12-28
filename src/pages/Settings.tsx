@@ -6,6 +6,7 @@ import { isStoragePersisted, requestPersistentStorage } from '../lib/storagePers
 import { buildBackup, downloadBackup, isValidBackup, restoreBackup } from '../lib/backup';
 import { confirmDialog } from '../store/dialogStore';
 import { showToast } from '../store/toastStore';
+import { SyncSettings } from '../components/SyncSettings';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 
 export function Settings() {
@@ -139,14 +140,16 @@ export function Settings() {
         )}
       </div>
 
+      <SyncSettings />
+
       <div className="mb-4 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-4">
         <h2 className="mb-1 text-sm font-semibold text-[var(--color-text-dim)]">Backup</h2>
         <p className="mb-3 text-xs text-[var(--color-text-faint)]">
           {exerciseCount} exercises · {sessionCount} workouts · {setCount} sets · {photoCount} photos
         </p>
         <p className="mb-3 text-xs text-[var(--color-text-faint)]">
-          Everything lives only on this device. Export a backup file regularly, and if you ever lose your browser
-          data, import it to restore everything — including photos.
+          Everything lives only on this device, apart from what Dashboard sync copies when it's on. Export a backup file
+          regularly, and if you ever lose your browser data, import it to restore everything — including photos.
         </p>
         <div className="flex gap-2">
           <button
